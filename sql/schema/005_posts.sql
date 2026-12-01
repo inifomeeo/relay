@@ -7,7 +7,7 @@ CREATE TABLE posts(
     title TEXT NOT NULL,
     url TEXT UNIQUE NOT NULL,
     description TEXT,
-    piblished_at TIMESTAMP,
+    published_at TIMESTAMP,
     feed_id UUID NOT NULL REFERENCES feeds(id) ON DELETE CASCADE
 );
 
