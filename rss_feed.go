@@ -2,12 +2,16 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"encoding/xml"
 	"fmt"
 	"html"
 	"io"
 	"net/http"
 	"time"
+
+	"github.com/google/uuid"
+	"github.com/inifomeeo/rssflow/internal/database"
 )
 
 type RSSFeed struct {
@@ -82,8 +86,51 @@ func scrapeFeeds(s *state) error {
 	fmt.Printf("Fetched feed: %s\n", feed.Name)
 
 	for _, item := range rssFeed.Channel.Item {
-		fmt.Printf(" - %s\n", item.Title)
+		_, err := s.db.CreatePost(context.Background(), database.CreatePostParams{
+			ID:          uuid.New(),
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+			Title:       item.Title,
+			Url:         item.Link,
+			Description: sql.NullString{
+				String: item.Description,
+				Valid: item.Description != "",
+			},
+			PublishedAt: parsePublishedAt(item.PubDate),
+			FeedID:      feed.ID,
+		})
+
+		if err != nil {
+			fmt.Printf("error saving post %q: %v\n", item.Title, err)
+			continue
+		}
 	}
 
+	fmt.Printf("Scraped %s\n", feed.Name)
 	return  nil
+}
+
+func parsePublishedAt(pubDate string) sql.NullTime {
+	layouts := []string{
+		time.RFC1123Z,
+		time.RFC1123,
+		time.RFC822Z,
+		time.RFC822,
+		time.RFC3339,
+		time.RFC3339Nano,
+		time.RFC850,
+		time.ANSIC,
+	}
+
+	for _, layout := range layouts {
+		parsedTime, err := time.Parse(layout, pubDate)
+		if err == nil {
+			return sql.NullTime{
+				Time: parsedTime,
+				Valid: true,
+			}
+		}
+	}
+
+	return sql.NullTime{Valid: false}
 }
