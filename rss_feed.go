@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/inifomeeo/rssflow/internal/database"
+	"github.com/inifomeeo/relay/internal/database"
 )
 
 type RSSFeed struct {
@@ -37,7 +37,7 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
-	req.Header.Set("User-Agent", "gator")
+	req.Header.Set("User-Agent", "relay")
 
 	resp, err := client.Do(req)
 	if err != nil {

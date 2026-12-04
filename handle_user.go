@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/inifomeeo/rssflow/internal/database"
+	"github.com/inifomeeo/relay/internal/database"
 )
 
 func handlerLogin(s *state, cmd command) error {

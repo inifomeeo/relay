@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/inifomeeo/rssflow/internal/config"
-	"github.com/inifomeeo/rssflow/internal/database"
+	"github.com/inifomeeo/relay/internal/config"
+	"github.com/inifomeeo/relay/internal/database"
 	_ "github.com/lib/pq"
 )
 

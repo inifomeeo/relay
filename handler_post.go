@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/inifomeeo/rssflow/internal/database"
+	"github.com/inifomeeo/relay/internal/database"
 )
 
 func handlerBrowse(s *state, cmd command, user database.User) error {
