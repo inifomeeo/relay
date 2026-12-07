@@ -10,7 +10,7 @@ import (
 
 func handlerBrowse(s *state, cmd command, user database.User) error {
 	if len(cmd.Arguments) > 1 {
-		return fmt.Errorf("usage: %s <limit> (optional)", cmd.Name)
+		return fmt.Errorf("usage: %s [limit]", cmd.Name)
 	}
 
 	limit := 2
