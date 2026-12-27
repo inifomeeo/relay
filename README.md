@@ -1,4 +1,4 @@
-# Gator
+# Relay
 
 Relay is a command-line RSS feed aggregator written in Go. It allows users to register, follow RSS feeds, collect posts, and browse the latest posts from their followed feeds.
 
